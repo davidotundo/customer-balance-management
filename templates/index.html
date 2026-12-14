@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eldoret Hardware API</title>
+
+<style>
+            body {
+                font-family: Arial;
+                background: #f4f4f4;
+                text-align: center;
+                padding: 30px;
+            }
+
+            .container {
+                background: white;
+                padding: 30px;
+                width: 400px;
+                margin: auto;
+                border-radius: 10px;
+            }
+
+            input {
+                padding: 12px;
+                width: 90%;
+                margin: 10px;
+                box-sizing: border-box;
+            }
+
+            button {
+                padding: 12px 20px;
+                background: blue;
+                color: white;
+                border: none;
+                cursor: pointer;
+            }
+
+            .result {
+                color: green;
+            }
+
+            .error {
+                color: red;
+            }
+
+            .success {
+                color: green;
+            }
+
+            hr {
+                margin: 30px 0;
+            }
+        </style>
+</head>
+<body>
+        <div class="container">
+            <h1>Welcome to Eldoret Hardware</h1>
+            <h2>Check Customer Balance</h2>
+
+            <form action="/" method="get">
+                <input
+                    type="text"
+                    name="customer_name"
+                    placeholder="Enter customer name"
+                    required
+                >
+                <button type="submit">Search</button>
+            </form>
+
+            {% if balance is not none %}
+                <div class="result">
+                    <h3>Customer: {{ found_name }}</h3>
+                    <p>Balance: Ksh {{ balance }}</p>
+                </div>
+            {% endif %}
+            <hr>
+             <h2>Register New Customer</h2>
+
+            <form action="/" method="post">
+
+                <input
+                    type="text"
+                    name="customer_name"
+                    placeholder="Enter customer name"
+                    required
+                >
+
+                <input
+                    type="number"
+                    name="balance"
+                    placeholder="Enter starting balance"
+                    min="0"
+                    step="0.01"
+                    required
+                >
+
+                <button type="submit">Register Customer</button>
+
+            </form>
+
+            {% if success %}
+                <p class="success">{{ success }}</p>
+            {% endif %}
+
+
+            {% if error %}
+                <p class="error">{{ error }}</p>
+            {% endif %}
+        </div>
+    </body>
+    </html>
